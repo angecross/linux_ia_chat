@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Linux AI Assistant — Static</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark">
+  <div class="app flex">
+    <!-- Sidebar / history -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h2>Historique</h2>
+        <button id="closeHistory" class="icon-btn">✕</button>
+      </div>
+      <div id="conversations" class="conv-list"></div>
+      <button id="newConv" class="primary full">Nouvelle Session</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="main-header">
+        <div class="left">
+          <button id="toggleHistory" class="icon-btn">☰</button>
+          <div class="title">
+            <span class="terminal">🐧</span>
+            <h1>Linux AI Assistant</h1>
+          </div>
+        </div>
+        <div class="right">
+          <input id="fileImport" type="file" accept=".json" class="hidden" />
+          <button id="importBtn" class="icon-btn">⬆</button>
+          <button id="exportBtn" class="icon-btn">⬇</button>
+          <button id="themeToggle" class="icon-btn">🌙</button>
+        </div>
+      </header>
+
+      <section id="messages" class="messages">
+        <!-- messages appended here -->
+      </section>
+
+      <footer class="composer">
+        <div id="previewImages" class="preview-images"></div>
+        <div class="composer-row">
+          <label for="imageUpload" class="icon-btn">🖼</label>
+          <input id="imageUpload" type="file" accept="image/*" multiple class="hidden" />
+          <input id="inputText" type="text" placeholder="Posez votre question ou ajoutez une image..." />
+          <button id="sendBtn" class="primary">Envoyer</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <template id="message-template">
+    <div class="message">
+      <div class="bubble">
+        <div class="content"></div>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
